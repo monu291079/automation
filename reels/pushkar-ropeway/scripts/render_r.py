@@ -388,7 +388,7 @@ def overlays(frame, t, mask):
     if t < 2.80:
         lay = L(('h0',), lambda: text_layer('PUSHKAR AAYE HO TO', fM(54), WHITE, shadow=True, spacing=10))
         paste_c(frame, lay, W / 2, 255, 1, ease(t / 0.3))
-        chip(frame, 'MATA MANDIR • PUSHKAR', W / 2, 700, 0.5, t, 2.75)
+        chip(frame, 'MATA MANDIR • PUSHKAR', W / 2, 1790, 0.5, t, 2.75)
     stamp(frame, t, 3.0, 5.55, 'miss', 'MISS MAT KARNA!', 380)
     if 5.60 <= t < 11.00:
         title_card(frame, t, 5.7, 10.95, 'MUST TRY', 'ROPEWAY RIDE', 280, w=720)
