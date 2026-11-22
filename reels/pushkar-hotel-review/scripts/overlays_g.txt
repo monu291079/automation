@@ -1,0 +1,79 @@
+
+def overlays(frame, t, mask):
+    items = []
+    if t < 1.51 and mask is not None:
+        k = ease(t / 0.35)
+        items.append((big_title('3LOG'), W / 2, 560, 1.25 - 0.25 * k, k))
+    if 3.38 <= t < 5.94 and mask is not None:
+        k = ease((t - 3.45) / 0.35)
+        items.append((big_title('PRICE'), W / 2, 560, 0.8 + 0.2 * back(k), k))
+    if mask is not None and items: frame = behind(frame, mask, items)
+
+    if t < 1.51:
+        lay = L(('h0',), lambda: text_layer('PUSHKAR HOTEL REVIEW', fM(54), WHITE, shadow=True, spacing=8))
+        paste_c(frame, lay, W / 2, 255, 1, ease(t / 0.3))
+    title_card(frame, t, 1.6, 3.35, 'EK KAMRA', 'SUPER DELUXE', 250, w=780)
+    if 3.38 <= t < 5.94:
+        lay = L(('h1',), lambda: text_layer('SIRF', fM(64), WHITE, shadow=True, spacing=14))
+        paste_c(frame, lay, W / 2, 300, 1, ease((t - 3.4) / 0.3))
+        chip(frame, 'TOTAL • 3 ADULTS', W / 2, 1790, 3.7, t, 5.9)
+    title_card(frame, t, 6.0, 8.8, 'SUBAH KA', 'BREAKFAST BUFFET', 250, w=900)
+    stamp(frame, t, 8.82, 10.08, 'unl', 'UNLIMITED!', 420, col=(230, 110, 20, 240), size=120)
+    title_card(frame, t, 10.2, 12.82, 'PUSHKAR ME HUM RUKE', 'HOTEL GOLDEN HERITANCE', 240, w=960)
+    if 12.86 <= t < 17.55:
+        k = ease((t - 12.95) / 0.35); o = clamp((17.5 - t) / 0.2)
+        cw, ch = 900, 440; x0 = W / 2 - cw / 2; y0 = 210 + (1 - k) * 60
+        glass(frame, (x0, y0, x0 + cw, y0 + ch), r=46, alpha=k * o, tint=(25, 12, 4), tint_a=0.34)
+        l0 = L(('bk0',), lambda: gradient_text('BOOKED ON MAKEMYTRIP', fA(70), (255, 230, 120), (255, 120, 30), spacing=3))
+        paste_c(frame, l0, W / 2, y0 + 78, 1, k * o)
+        for i, (nm, tt) in enumerate([('SUPER DELUXE ROOM', T_KAMRA), ('3 ADULTS', T_ADU), ('TOTAL: ₹3,505', T_TOT)]):
+            kk = ease((t - tt) / 0.3) if t >= tt else 0
+            yy_ = y0 + 175 + i * 88
+            if k * o > 0.3:
+                check_icon(frame, x0 + 95, yy_, kk)
+                ln = L(('bk', nm), lambda nm=nm, i=i: text_layer(nm, fP(50), WHITE if i < 2 else SAFFRON, shadow=False, spacing=2))
+                paste_c(frame, ln, x0 + 150 + ln.width / 2 - 30, yy_ + 4, 1, k * o * (0.55 + 0.45 * kk))
+    if 17.55 <= t < 20.90:
+        title_card(frame, t, 17.65, 20.85, 'HAR AADMI KA KHARCHA', '₹1,168 SIRF!', 230, w=820, font=fPB(88))
+        chip(frame, '₹3,505 ÷ 3 = 1200 SE BHI KAM', W / 2, 560, 18.2, t, 20.85)
+    if 20.90 <= t < 25.03:
+        for i, (nm, tt) in enumerate([('RECEPTION', 21.2), ('SAAF-SUTHRA', T_SAAF - 0.1), ('LUXURY FEEL', T_LUX - 0.1)]):
+            lay = L(('ch', nm, 44), lambda nm=nm: text_layer(nm, fMb(44), WHITE, shadow=False, spacing=4))
+            chip(frame, nm, 70 + (lay.width + 40) / 2, 290 + i * 122, tt, t, 24.98, size=44)
+    stamp(frame, t, T_UNL2 - 0.15, 28.32, 'unl2', 'UNLIMITED BUFFET', 400, col=(230, 110, 20, 240), size=104, rot=3)
+    if 28.37 <= t < 30.86:
+        for i, (nm, tt) in enumerate([('ITNA ACHHA MENU', T_MENU - 0.4), ('ITNE SAARE ITEMS', T_ITEMS - 0.4)]):
+            lay = L(('ch', nm, 44), lambda nm=nm: text_layer(nm, fMb(44), WHITE, shadow=False, spacing=4))
+            chip(frame, nm, 70 + (lay.width + 40) / 2, 290 + i * 122, tt, t, 30.82, size=44)
+    big_front(frame, t, T_KHA - 0.1, 34.04, 'kha', 'KYA KHAAYEIN?', fA(130), 330)
+    big_front(frame, t, T_CHH - 0.1, 34.04, 'chh', 'KYA CHHODEIN?', fA(130), 480, c2=(255, 150, 60))
+    stamp(frame, t, 34.12, 36.18, 'hon', 'HONEST REVIEW', 400, col=(205, 30, 40, 240), size=110)
+    title_card(frame, t, 36.3, 39.54, 'DHYAAN DEIN', 'SAFAAI BEHTAR HO SAKTI THI', 240, w=980, font=fA(76), tint=(90, 10, 10))
+    title_card(frame, t, 39.65, 41.88, 'PRO TIP', 'PEHLE KAMRA DEKHO', 240, w=860)
+    if 41.92 <= t < 46.65:
+        title_card(frame, t, 42.0, 46.6, 'PUSHKAR LAKE', '1.5 - 2 KM DOOR', 240, w=780)
+        chip(frame, 'AUTO / E-RICKSHAW LEGA', W / 2, 560, T_AUTO - 0.2, t, 46.6, size=44)
+    title_card(frame, t, 46.72, 49.16, 'PUSHKAR JAA RAHE HO?', 'FREE TRAVEL GUIDE', 240, w=900)
+    if 49.20 <= t < 50.80:
+        s_ = 1 + 0.05 * math.sin((t - 49.2) * 2 * math.pi * 1.6) if t > T_COM else 1
+        k = ease((t - 49.25) / 0.25)
+        l1 = L(('cm1',), lambda: text_layer('COMMENT', fMb(50), WHITE, shadow=False, spacing=6))
+        l2 = L(('cm2g',), lambda: gradient_text('"PUSHKAR"', fA(96), (255, 230, 120), (255, 120, 30), spacing=4))
+        inner = 70 + 20 + (l1.width - 60) + 24 + (l2.width - 60)
+        cw, ch = (inner + 90) * s_, 150 * s_; x0 = W / 2 - cw / 2; y0 = 250 + (1 - k) * 60
+        glass(frame, (x0, y0, x0 + cw, y0 + ch), r=int(ch / 2), alpha=k, tint=(30, 15, 5), tint_a=0.35)
+        x = x0 + 45 * s_
+        if k > 0.3: bubble_icon(frame, x + 35 * s_, y0 + ch / 2, s_)
+        x += 90 * s_
+        paste_c(frame, l1, x + (l1.width - 60) * s_ / 2, y0 + ch / 2 + 2, s_, k); x += (l1.width - 60 + 24) * s_
+        paste_c(frame, l2, x + (l2.width - 60) * s_ / 2, y0 + ch / 2 + 2, s_, k)
+        chip(frame, 'GUIDE SEEDHA DM ME', W / 2, 470, 49.5, t, 50.78)
+    if t >= 50.80:
+        k = ease((t - 50.9) / 0.4)
+        cw, ch = 900, 300; x0 = W / 2 - cw / 2; y0 = 1250 + (1 - k) * 60
+        glass(frame, (x0, y0, x0 + cw, y0 + ch), r=50, alpha=k, tint=(30, 15, 5), tint_a=0.3)
+        l1 = L(('e1',), lambda: text_layer('FOLLOW', fMb(42), WHITE, shadow=False, spacing=18))
+        l2 = L(('e2',), lambda: gradient_text('HOW IS TRAVELLERS LIFE', fA(84), (255, 230, 120), (255, 120, 30), spacing=3))
+        l3 = L(('e3g',), lambda: text_layer('sachche travel reviews ke liye', fP(38), WHITE, shadow=False))
+        paste_c(frame, l1, W / 2, y0 + 60, 1, k); paste_c(frame, l2, W / 2, y0 + 145, 1, k); paste_c(frame, l3, W / 2, y0 + 235, 1, k)
+    return frame
